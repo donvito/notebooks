@@ -17,7 +17,7 @@
 
 ## Running it on a free Colab T4
 
-Pick a T4 GPU. Keep Colab’s CUDA torch. Install the card’s pins: **`sentence-transformers>=6.1.0`** and **`transformers>=5.20.2`** (tested with 6.1.0 and 5.20.2; `config.json` records `transformers_version: 5.20.2`). Load `SentenceTransformer("FrontiersMind/EmbeddingNandi-150M", trust_remote_code=True)` with **`model_kwargs={"dtype": torch.float16}`** on a T4 — that is the card’s GPU snippet when native bfloat16 is absent. First run downloads **~0.3 GB**. Peak VRAM is printed in the notebook; that is not a measured Colab number in this doc.
+Pick a T4 GPU. Keep Colab’s CUDA torch. Install the **card-tested** pins: **`sentence-transformers==6.1.0`** and **`transformers==5.20.2`** (`config.json` records `transformers_version: 5.20.2`; sentence-transformers 6.1.0 also needs `huggingface_hub>=1.3.0,<2`). Do not let Colab’s newer sentence-transformers float: `encode` then raises `Could not determine how to call processor of type NandiEncoderTokenizer for modality 'text'`. Load `SentenceTransformer("FrontiersMind/EmbeddingNandi-150M", trust_remote_code=True)` with **`model_kwargs={"dtype": torch.float16}`** on a T4 — that is the card’s GPU snippet when native bfloat16 is absent. First run downloads **~0.3 GB**. Peak VRAM is printed in the notebook; that is not a measured Colab number in this doc.
 
 ## What the notebook demos
 
