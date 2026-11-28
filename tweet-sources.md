@@ -15,6 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
+| [EmbeddingNandi-150M-multilingual-embeddings.ipynb](colab/EmbeddingNandi-150M-multilingual-embeddings.ipynb) | EmbeddingNandi-150M | https://huggingface.co/FrontiersMind/EmbeddingNandi-150M | https://x.com/FrontiersMind/status/2126351104715972707 | [#99](https://github.com/donvito/notebooks/pull/99) | 2026-11-29 |
 | [FRIDA-Embeddings-V2-2B-retrieval.ipynb](colab/FRIDA-Embeddings-V2-2B-retrieval.ipynb) | FRIDA-Embeddings-V2-2B | https://huggingface.co/ai-forever/FRIDA-Embeddings-V2-2B | https://x.com/2logics/status/2126668758508810643 | [#98](https://github.com/donvito/notebooks/pull/98) | 2026-11-29 |
 | [Parakeet-Singlish-v2-asr.ipynb](colab/Parakeet-Singlish-v2-asr.ipynb) | Parakeet Singlish v2 | https://huggingface.co/Scrya/parakeet-tdt-0.6b-singlish-v2 | https://x.com/testdanrun/status/2126149023539122644 | [#97](https://github.com/donvito/notebooks/pull/97) | 2026-11-28 |
 | [GigaAM-v4-multilingual-asr.ipynb](colab/GigaAM-v4-multilingual-asr.ipynb) | GigaAM-v4 + Multilingual-v2 | https://huggingface.co/ai-sage/GigaAM-v4 | https://x.com/aitrackerbot/status/2126228109972156712 | [#96](https://github.com/donvito/notebooks/pull/96) | 2026-11-28 |
