@@ -11,6 +11,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.nbconvert.ipynb
 indra_samples/
+ocria_nano_samples/
 
 # Virtual environments
 .venv/
