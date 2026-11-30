@@ -15,7 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
-| [Mistral-Multimodal-Embed-1B-clipstral-retrieval.ipynb](colab/Mistral-Multimodal-Embed-1B-clipstral-retrieval.ipynb) | Mistral Multimodal Embed 1B (Clipstral) | https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B | https://x.com/MistralAI/status/2127405079850271079 | — | 2026-12-01 |
+| [Mistral-Multimodal-Embed-1B-clipstral-retrieval.ipynb](colab/Mistral-Multimodal-Embed-1B-clipstral-retrieval.ipynb) | Mistral Multimodal Embed 1B (Clipstral) | https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B | https://x.com/MistralAI/status/2127405079850271079 | [#103](https://github.com/donvito/notebooks/pull/103) | 2026-12-01 |
 | [WeMM-Ecom-2B-ecommerce-vision.ipynb](colab/WeMM-Ecom-2B-ecommerce-vision.ipynb) | WeMM-Ecom-2B | https://huggingface.co/tencent/WeMM-Ecom-2B | https://x.com/Weixin_WeChat/status/2125417330008285216 | [#101](https://github.com/donvito/notebooks/pull/101) | 2026-11-30 |
 | [OCRia-nano-1-cpu-document-parsing.ipynb](colab/OCRia-nano-1-cpu-document-parsing.ipynb) | OCRia-nano-1 | https://huggingface.co/llamaindex/OCRia-nano-1 | https://x.com/llama_index/status/2124952874316632394 | [#100](https://github.com/donvito/notebooks/pull/100) | 2026-11-30 |
 | [EmbeddingNandi-150M-multilingual-embeddings.ipynb](colab/EmbeddingNandi-150M-multilingual-embeddings.ipynb) | EmbeddingNandi-150M | https://huggingface.co/FrontiersMind/EmbeddingNandi-150M | https://x.com/FrontiersMind/status/2126351104715972707 | [#99](https://github.com/donvito/notebooks/pull/99) | 2026-11-29 |
