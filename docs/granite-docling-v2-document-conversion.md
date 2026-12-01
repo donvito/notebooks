@@ -22,12 +22,12 @@ The 2B card reports **96.5%** content 1−NED on the authors’ 16,205-page pool
 
 ## Running it on a free Colab T4
 
-Pick a T4 GPU. Pin **transformers 5.23.0** (card floor `>=5.23.0`; the vLLM snippet pins `==5.23.0`; native `GraniteDoclingForConditionalGeneration` landed in that release). Load **float16** with **SDPA** (eager fallback). The card’s Transformers example uses `torch.bfloat16`; a T4 has no native bfloat16. Hub weights are **5.4 GB** (2B) or **1.2 GB** (500M). PDF pages are rendered at **144 DPI** (`pypdfium2`, as on the card). `max_new_tokens` is **8192**, not the card’s 16384. Decode with `skip_special_tokens=False`. Peak VRAM has not been measured on a real T4 in this repo; float16 weights plus a page of vision tokens and a few thousand generated tokens should stay under 16 GB.
+Pick a T4 GPU. Pin **transformers 5.23.0** (card floor `>=5.23.0`; the vLLM snippet pins `==5.23.0`; native `GraniteDoclingForConditionalGeneration` landed in that release). Load **float32 + eager** on a T4. A Colab T4 run with **float16 + SDPA** generated 8192 `"!"` characters (token 0) and then failed DocLang deserialize — overflow / NaN logits, not invalid XML. The card’s Transformers example uses `torch.bfloat16`; keep **bfloat16 + SDPA** (eager fallback) on Ampere+ GPUs (`sm_80`, L4, A100). Hub weights are **5.4 GB** (2B) or **1.2 GB** (500M); the 2B in float32 is about **~10 GB** of VRAM and fits a 15 GB T4. PDF pages are rendered at **144 DPI** (`pypdfium2`, as on the card). `max_new_tokens` is **8192**, not the card’s 16384. Decode with `skip_special_tokens=False`. The notebook also guards degenerate generations (mostly `"!"` / one repeated token) so they print a dtype hint instead of a deserialize error.
 
 ## What the notebook demos
 
 - GPU check (`torch.cuda.is_available()`, device name, free VRAM).
-- Load the 2B in float16 (switch `VARIANT` to `"500m"`).
+- Load the 2B in **float32 + eager** on T4 / **bfloat16 + SDPA** on Ampere+ (switch `VARIANT` to `"500m"`).
 - Page 8 of Attention Is All You Need (Table 2) → DocLang, then Markdown/HTML via `docling-core`.
 - Page 3 of the same paper (two-column body, Scaled Dot-Product Attention formula) → DocLang and export.
 
