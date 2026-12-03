@@ -15,7 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
-| [T-Decision-1-0.8B-option-decisions.ipynb](colab/T-Decision-1-0.8B-option-decisions.ipynb) | T-Decision-1 0.8B | https://huggingface.co/t-tech/T-Decision-1-0.8B | https://x.com/BitSharC/status/2127734479024247124 | PR pending | 2026-12-04 |
+| [T-Decision-1-0.8B-option-decisions.ipynb](colab/T-Decision-1-0.8B-option-decisions.ipynb) | T-Decision-1 0.8B | https://huggingface.co/t-tech/T-Decision-1-0.8B | https://x.com/BitSharC/status/2127734479024247124 | [#109](https://github.com/donvito/notebooks/pull/109) | 2026-12-04 |
 | [molmoweb2-4b-web-agent.ipynb](colab/molmoweb2-4b-web-agent.ipynb) | MolmoWeb2 4B | https://huggingface.co/allenai/molmoweb2_4B | https://x.com/allen_ai/status/2128163475713106245 | [#107](https://github.com/donvito/notebooks/pull/107) | 2026-12-03 |
 | [soma-1x-lite-document-parsing.ipynb](colab/soma-1x-lite-document-parsing.ipynb) | Soma-1X Lite | https://huggingface.co/AminiTech/Soma-1X-lite | https://x.com/AminiTech/status/2125643777381412998 | [#106](https://github.com/donvito/notebooks/pull/106) | 2026-12-02 |
 | [granite-docling-v2-document-conversion.ipynb](colab/granite-docling-v2-document-conversion.ipynb) | Granite Docling V2 2B / 500M | https://huggingface.co/ibm-granite/granite-docling-v2-2b | https://x.com/pricepertoken/status/2127440479104946279 | [#102](https://github.com/donvito/notebooks/pull/102) | 2026-12-01 |
