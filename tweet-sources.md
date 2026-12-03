@@ -15,6 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
+| [T-Decision-1-0.8B-option-decisions.ipynb](colab/T-Decision-1-0.8B-option-decisions.ipynb) | T-Decision-1 0.8B | https://huggingface.co/t-tech/T-Decision-1-0.8B | https://x.com/BitSharC/status/2127734479024247124 | [#109](https://github.com/donvito/notebooks/pull/109) | 2026-12-04 |
 | [Yuanbao-Reranker-v1.5-reranking.ipynb](colab/Yuanbao-Reranker-v1.5-reranking.ipynb) | Yuanbao-Reranker v1.5 0.4B / 2B | https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B | https://x.com/HuggingPapers/status/2128008237098078225 | [#108](https://github.com/donvito/notebooks/pull/108) | 2026-12-04 |
 | [molmoweb2-4b-web-agent.ipynb](colab/molmoweb2-4b-web-agent.ipynb) | MolmoWeb2 4B | https://huggingface.co/allenai/molmoweb2_4B | https://x.com/allen_ai/status/2128163475713106245 | [#107](https://github.com/donvito/notebooks/pull/107) | 2026-12-03 |
 | [soma-1x-lite-document-parsing.ipynb](colab/soma-1x-lite-document-parsing.ipynb) | Soma-1X Lite | https://huggingface.co/AminiTech/Soma-1X-lite | https://x.com/AminiTech/status/2125643777381412998 | [#106](https://github.com/donvito/notebooks/pull/106) | 2026-12-02 |
