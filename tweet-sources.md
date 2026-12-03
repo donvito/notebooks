@@ -15,6 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
+| [Yuanbao-Reranker-v1.5-reranking.ipynb](colab/Yuanbao-Reranker-v1.5-reranking.ipynb) | Yuanbao-Reranker v1.5 0.4B / 2B | https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B | https://x.com/HuggingPapers/status/2128008237098078225 | [#108](https://github.com/donvito/notebooks/pull/108) | 2026-12-04 |
 | [molmoweb2-4b-web-agent.ipynb](colab/molmoweb2-4b-web-agent.ipynb) | MolmoWeb2 4B | https://huggingface.co/allenai/molmoweb2_4B | https://x.com/allen_ai/status/2128163475713106245 | [#107](https://github.com/donvito/notebooks/pull/107) | 2026-12-03 |
 | [soma-1x-lite-document-parsing.ipynb](colab/soma-1x-lite-document-parsing.ipynb) | Soma-1X Lite | https://huggingface.co/AminiTech/Soma-1X-lite | https://x.com/AminiTech/status/2125643777381412998 | [#106](https://github.com/donvito/notebooks/pull/106) | 2026-12-02 |
 | [granite-vision-5.0-4b-chart-table-extraction.ipynb](colab/granite-vision-5.0-4b-chart-table-extraction.ipynb) | Granite Vision 5.0 4B | https://huggingface.co/ibm-granite/granite-vision-5.0-4b | https://x.com/minutesofai/status/2127418353258000622 | [#105](https://github.com/donvito/notebooks/pull/105) | 2026-12-02 |
