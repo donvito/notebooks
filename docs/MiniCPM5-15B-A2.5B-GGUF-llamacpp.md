@@ -4,9 +4,9 @@
 
 ## Use cases
 
-- **Free-Colab T4 look at MiniCPM5-15B-A2.5B** when you want the official Q4_K_M GGUF rather than BF16 Transformers / vLLM / SGLang.
-- **Hybrid thinking vs non-thinking chat** with the GGUF card’s sampling (`enable_thinking` on or off).
-- **A mock tool-calling loop** (`get_weather` executed in Python and fed back) before you wire a real API.
+- **Try MiniCPM5-15B-A2.5B on a free Colab T4** when you want the official Q4_K_M GGUF rather than BF16 Transformers, vLLM, or SGLang. Q4_K_M is the GGUF the card lists as fitting memory-constrained hardware.
+- **Compare thinking and non-thinking replies** on the same GPU session: a short writing prompt with thinking off, then a math problem with thinking on so you can see the `<think>` trace next to the final answer.
+- **A mock tool-calling loop** (`get_weather` executed in Python and fed back) to see how the GGUF emits and consumes a tool call before you wire a real API.
 - **On-device-style agent work** the card lists — coding, tool use, and reasoning — at 2.5B active parameters.
 
 ## Not a good fit for
@@ -39,9 +39,9 @@ Public Hub repo — cancel any `HF_TOKEN` prompt.
 
 - Model card: [openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)
 - GGUF: [openbmb/MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF)
-- llama.cpp guide: [docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md)
 - Source post: [x.com/OpenBMB](https://x.com/OpenBMB/status/2128481966773452987)
+- llama.cpp guide: [docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md)
 - License: [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - Notebook: [`colab/MiniCPM5-15B-A2.5B-GGUF-llamacpp.ipynb`](../colab/MiniCPM5-15B-A2.5B-GGUF-llamacpp.ipynb)
 - [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/donvito/notebooks/blob/main/colab/MiniCPM5-15B-A2.5B-GGUF-llamacpp.ipynb)
-- Related: [Inkling 2 Mini UD-Q3 GGUF](Inkling-2-Mini-UD-Q3-GGUF-llamacpp.md), [Ternary Bonsai 2 4B](Ternary-Bonsai-2-4B-llamacpp.md), [LFM3-1.7B Uncensored GGUF](LFM3-1.7B-Uncensored-GGUF-llamacpp.md), [MiniCPM-V 4.7 1B vision](MiniCPM-V-4.7-1B-vision.md), [MiniCPM-OCR 1.0](MiniCPM-OCR-1.0-document-ocr.md)
+- Related: [Inkling 2 Mini UD-Q3 GGUF](Inkling-2-Mini-UD-Q3-GGUF-llamacpp.md), [Ternary Bonsai 2 4B](Ternary-Bonsai-2-4B-llamacpp.md)
