@@ -20,12 +20,12 @@ The [card](https://huggingface.co/allenai/DR-Tulu2-4B) reports state-of-the-art 
 
 ## Running it on a free Colab T4
 
-Pick a T4 GPU. Pin `transformers==5.6.2` (`config.json` and the official client `requirements.txt`). Do not reinstall Colab’s CUDA torch or torchvision. Do not install `flash-attn`, `flash-linear-attention`, or `causal-conv1d`. Load **float16 + SDPA** (eager if SDPA refuses Qwen3.5’s hybrid stack) with `device_map="auto"` and `low_cpu_mem_usage=True`. First run downloads **9.1 GB**. Peak VRAM is estimated around **~11 GB** (9.1 GB fp16 weights plus a small KV cache); host RAM should stay under ~12 GB because weights stream to the GPU. The card’s BF16 128K row is not this notebook.
+Pick a T4 GPU. Pin `transformers==5.6.2` (`config.json` and the official client `requirements.txt`). Do not reinstall Colab’s CUDA torch or torchvision. Do not install `flash-attn`, `flash-linear-attention`, or `causal-conv1d`. Load **float16 + SDPA** (eager if SDPA refuses Qwen3.5’s hybrid stack) with `AutoTokenizer` (the Hub repo has no `preprocessor_config.json`), `device_map="auto"`, and `low_cpu_mem_usage=True`. First run downloads **9.1 GB**. Peak VRAM is estimated around **~11 GB** (9.1 GB fp16 weights plus a small KV cache); host RAM should stay under ~12 GB because weights stream to the GPU. The card’s BF16 128K row is not this notebook.
 
 ## What the notebook demos
 
 - GPU check (`torch.cuda.is_available()`, device name, free VRAM).
-- Load DR-Tulu2-4B in float16 (SDPA, then eager).
+- Load DR-Tulu2-4B in float16 (SDPA, then eager) with `AutoTokenizer` (the Hub repo has no `preprocessor_config.json`, so `AutoProcessor` cannot load).
 - A mock `search` + `webterminal` tool loop over hard-coded MOCK documents (optional Wikimedia no-key backend).
 - One single-source question (Helios-4 peak DC output) and one two-source question (Port Meridian harbour master and Site K peak).
 - Session peak VRAM after cleanup.
