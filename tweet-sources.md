@@ -15,7 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
-| [medgemma-2-E4B-it-GGUF-llamacpp.ipynb](colab/medgemma-2-E4B-it-GGUF-llamacpp.ipynb) | MedGemma 2 E4B (GGUF) | https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF | https://x.com/Google/status/2128538250834772238 | PR #N | 2026-12-07 |
+| [medgemma-2-E4B-it-GGUF-llamacpp.ipynb](colab/medgemma-2-E4B-it-GGUF-llamacpp.ipynb) | MedGemma 2 E4B (GGUF) | https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF | https://x.com/Google/status/2128538250834772238 | [#115](https://github.com/donvito/notebooks/pull/115) | 2026-12-07 |
 | [VisionPsy2-850M-vision.ipynb](colab/VisionPsy2-850M-vision.ipynb) | VisionPsy2-850M | https://huggingface.co/qvac/VisionPsy2-850M | https://x.com/qvac/status/2128489893164925229 | [#112](https://github.com/donvito/notebooks/pull/112) | 2026-12-05 |
 | [T-Decision-1-0.8B-option-decisions.ipynb](colab/T-Decision-1-0.8B-option-decisions.ipynb) | T-Decision-1 0.8B | https://huggingface.co/t-tech/T-Decision-1-0.8B | https://x.com/BitSharC/status/2127734479024247124 | [#109](https://github.com/donvito/notebooks/pull/109) | 2026-12-04 |
 | [Yuanbao-Reranker-v1.5-reranking.ipynb](colab/Yuanbao-Reranker-v1.5-reranking.ipynb) | Yuanbao-Reranker v1.5 0.4B / 2B | https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B | https://x.com/HuggingPapers/status/2128008237098078225 | [#108](https://github.com/donvito/notebooks/pull/108) | 2026-12-04 |
