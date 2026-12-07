@@ -15,6 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
+| [Kandinsky-ImageSR-2.0-super-resolution.ipynb](colab/Kandinsky-ImageSR-2.0-super-resolution.ipynb) | Kandinsky ImageSR 2.0 | https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0 | https://x.com/shimis_88/status/2129741738856317314 | PR-PENDING | 2026-12-08 |
 | [DR-Tulu2-4B-deep-research.ipynb](colab/DR-Tulu2-4B-deep-research.ipynb) | Ai2 DR Tulu 2 4B | https://huggingface.co/allenai/DR-Tulu2-4B | https://x.com/allen_ai/status/2127798098780909912 | [#111](https://github.com/donvito/notebooks/pull/111) | 2026-12-05 |
 | [VisionPsy2-850M-vision.ipynb](colab/VisionPsy2-850M-vision.ipynb) | VisionPsy2-850M | https://huggingface.co/qvac/VisionPsy2-850M | https://x.com/qvac/status/2128489893164925229 | [#112](https://github.com/donvito/notebooks/pull/112) | 2026-12-05 |
 | [T-Decision-1-0.8B-option-decisions.ipynb](colab/T-Decision-1-0.8B-option-decisions.ipynb) | T-Decision-1 0.8B | https://huggingface.co/t-tech/T-Decision-1-0.8B | https://x.com/BitSharC/status/2127734479024247124 | [#109](https://github.com/donvito/notebooks/pull/109) | 2026-12-04 |
