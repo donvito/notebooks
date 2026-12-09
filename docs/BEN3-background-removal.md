@@ -19,7 +19,7 @@
 
 ## Running it on a free Colab T4
 
-Pick a T4 GPU. The card installs `pip install git+https://github.com/PramaLLC/BEN3.git`. **Do not reinstall Colab’s CUDA torch.** Use `%pip` (not `python -I`) and `--no-deps` for the GitHub package. Upgrade `transformers>=4.56.0` so `DINOv3ViTConfig` / `DINOv3ViTModel` import. Keep Colab’s NumPy, Pillow, and OpenCV.
+Pick a T4 GPU. The card installs `pip install git+https://github.com/PramaLLC/BEN3.git`. **Do not reinstall Colab’s CUDA torch.** Use `%pip` (not `python -I`) and `--no-deps` for the GitHub package. Install **`transformers>=4.56.0,<5`**, the same pin as the [official Space](https://huggingface.co/spaces/PramaLLC/BEN3/blob/main/requirements.txt). `DINOv3ViTConfig` needs 4.56+. Transformers 5.x nests DINOv3 layers at `encoder.model.layer`; `ben3.pth` stores them at `encoder.layer`, so a strict load fails. Keep Colab’s NumPy, Pillow, and OpenCV. The notebook also remaps those prefixes at load time if a 5.x module is still imported.
 
 The `ben3` package defaults to **`use_fp16=True`** (float16 weights and CUDA autocast). It does **not** require bfloat16. A T4 (`sm_75`) has no native bfloat16; float16 is the path this notebook uses. First run downloads **~465 MB**. Peak VRAM on these short 1024 px demos is an estimate of **~2–4 GB** (about 0.5 GB of float16 weights plus activations) — it has not been measured on a real T4 in this repo. Video frames are still inferred at 1024×1024; this notebook’s optional clip uses `batch=2` instead of the card’s `batch=8`.
 
