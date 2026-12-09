@@ -15,7 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
-| [Sico-GUI-4B-android-gui-agent.ipynb](colab/Sico-GUI-4B-android-gui-agent.ipynb) | Sico-GUI-4B | https://huggingface.co/microsoft/Sico-GUI-4B | https://x.com/StatsWire/status/2128816020370375142 | — | — (not merged yet) |
+| [Sico-GUI-4B-android-gui-agent.ipynb](colab/Sico-GUI-4B-android-gui-agent.ipynb) | Sico-GUI-4B | https://huggingface.co/microsoft/Sico-GUI-4B | https://x.com/StatsWire/status/2128816020370375142 | [#119](https://github.com/donvito/notebooks/pull/119) | — (not merged yet) |
 | [cohere-transcribe-2.0-multilingual-asr.ipynb](colab/cohere-transcribe-2.0-multilingual-asr.ipynb) | Cohere Transcribe 2.0 | https://huggingface.co/CohereLabs/cohere-transcribe-2.0 | https://x.com/cohere/status/2129946885452615697 | [#116](https://github.com/donvito/notebooks/pull/116) | — (open PR) |
 | [cohere-transcribe-2.0-nano-multilingual-asr.ipynb](colab/cohere-transcribe-2.0-nano-multilingual-asr.ipynb) | Cohere Transcribe 2.0 Nano | https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano | https://x.com/cohere/status/2129946885452615697 | [#116](https://github.com/donvito/notebooks/pull/116) | — (open PR) |
 | [DR-Tulu2-4B-deep-research.ipynb](colab/DR-Tulu2-4B-deep-research.ipynb) | Ai2 DR Tulu 2 4B | https://huggingface.co/allenai/DR-Tulu2-4B | https://x.com/allen_ai/status/2127798098780909912 | [#111](https://github.com/donvito/notebooks/pull/111) | 2026-12-05 |
