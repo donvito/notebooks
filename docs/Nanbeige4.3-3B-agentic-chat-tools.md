@@ -21,7 +21,7 @@ The official announcement reports an **Artificial Analysis Intelligence Index of
 
 ## Running it on a free Colab T4
 
-Pick a T4 GPU (*Runtime > Change runtime type > T4 GPU*). Pin **`transformers==4.51.3`** (the Hub `config.json` / `generation_config.json` record **4.51.1** / **4.51.0**). Load with `trust_remote_code=True`. The card’s tokenizer call is `AutoTokenizer.from_pretrained(..., use_fast=False, trust_remote_code=True)` — this is a LlamaTokenizer with a SentencePiece model.
+Pick a T4 GPU (*Runtime > Change runtime type > T4 GPU*). Pin **`transformers==4.51.3`** (the Hub `config.json` / `generation_config.json` record **4.51.1** / **4.51.0**) and upgrade **`protobuf>=7.36.1`**. Current Colab ships protobuf 6.x; SentencePiece’s generated `sentencepiece_model.proto` is gencode 7.36.1, so a 6.x runtime raises `VersionError` on the slow tokenizer. If that error remains after the install cell, *Restart session* so the 7.x runtime is the one imported. Load with `trust_remote_code=True`. The card’s tokenizer call is `AutoTokenizer.from_pretrained(..., use_fast=False, trust_remote_code=True)` — this is a LlamaTokenizer with a SentencePiece model.
 
 Do not copy `torch_dtype="auto"` on a T4: that follows the stored bfloat16. This notebook loads **float16** (~8.4 GB of weights; two safetensors shards, 5.0 GB + 3.3 GB) with **SDPA**, then **eager**. Estimated peak with short contexts is about **10–11 GB**. 4-bit bitsandbytes is the fallback if float16 OOMs. Do not install `flash-attn`.
 
