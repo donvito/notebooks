@@ -15,6 +15,9 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
+| [Nanbeige4.3-3B-agentic-chat-tools.ipynb](colab/Nanbeige4.3-3B-agentic-chat-tools.ipynb) | Nanbeige4.3-3B | https://huggingface.co/Nanbeige/Nanbeige4.3-3B | https://x.com/nanbeige/status/2130603795818389678 | [#120](https://github.com/donvito/notebooks/pull/120) | — (not merged yet) |
+| [cohere-transcribe-2.0-multilingual-asr.ipynb](colab/cohere-transcribe-2.0-multilingual-asr.ipynb) | Cohere Transcribe 2.0 | https://huggingface.co/CohereLabs/cohere-transcribe-2.0 | https://x.com/cohere/status/2129946885452615697 | [#116](https://github.com/donvito/notebooks/pull/116) | — (open PR) |
+| [cohere-transcribe-2.0-nano-multilingual-asr.ipynb](colab/cohere-transcribe-2.0-nano-multilingual-asr.ipynb) | Cohere Transcribe 2.0 Nano | https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano | https://x.com/cohere/status/2129946885452615697 | [#116](https://github.com/donvito/notebooks/pull/116) | — (open PR) |
 | [Kandinsky-ImageSR-2.0-super-resolution.ipynb](colab/Kandinsky-ImageSR-2.0-super-resolution.ipynb) | Kandinsky ImageSR 2.0 | https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0 | https://x.com/shimis_88/status/2129741738856317314 | [#117](https://github.com/donvito/notebooks/pull/117) | 2026-12-08 |
 | [DR-Tulu2-4B-deep-research.ipynb](colab/DR-Tulu2-4B-deep-research.ipynb) | Ai2 DR Tulu 2 4B | https://huggingface.co/allenai/DR-Tulu2-4B | https://x.com/allen_ai/status/2127798098780909912 | [#111](https://github.com/donvito/notebooks/pull/111) | 2026-12-05 |
 | [VisionPsy2-850M-vision.ipynb](colab/VisionPsy2-850M-vision.ipynb) | VisionPsy2-850M | https://huggingface.co/qvac/VisionPsy2-850M | https://x.com/qvac/status/2128489893164925229 | [#112](https://github.com/donvito/notebooks/pull/112) | 2026-12-05 |
