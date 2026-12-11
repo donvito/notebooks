@@ -15,6 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
+| [LongCat-AudioDiT2-NAR-3.5B-voice-cloning-tts.ipynb](colab/LongCat-AudioDiT2-NAR-3.5B-voice-cloning-tts.ipynb) | LongCat-AudioDiT2-NAR-3.5B | https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B | https://x.com/aitrackerbot/status/2130862402442830285 | [#122](https://github.com/donvito/notebooks/pull/122) | 2026-12-12 |
 | [SAMTok-v2-2B-referring-segmentation.ipynb](colab/SAMTok-v2-2B-referring-segmentation.ipynb) | SAMTok-v2-2B | https://huggingface.co/MSALabPKU/SAMTok-v2-2B | https://x.com/_akhaliq/status/2131042479155593245 | [#121](https://github.com/donvito/notebooks/pull/121) | 2026-12-11 |
 | [Nanbeige4.3-3B-agentic-chat-tools.ipynb](colab/Nanbeige4.3-3B-agentic-chat-tools.ipynb) | Nanbeige4.3-3B | https://huggingface.co/Nanbeige/Nanbeige4.3-3B | https://x.com/nanbeige/status/2130603795818389678 | [#120](https://github.com/donvito/notebooks/pull/120) | — (not merged yet) |
 | [cohere-transcribe-2.0-multilingual-asr.ipynb](colab/cohere-transcribe-2.0-multilingual-asr.ipynb) | Cohere Transcribe 2.0 | https://huggingface.co/CohereLabs/cohere-transcribe-2.0 | https://x.com/cohere/status/2129946885452615697 | [#116](https://github.com/donvito/notebooks/pull/116) | — (open PR) |
