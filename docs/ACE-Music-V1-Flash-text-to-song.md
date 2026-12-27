@@ -13,8 +13,8 @@ Weights use the [ACE Music v1 Flash Community License](https://huggingface.co/AC
 ## Not a good fit for
 
 - **A 10-minute song on free Colab.** The model supports up to 600 s. Colab session time and disk (~13 GB of models) make long songs a poor fit; the notebook caps duration.
-- **bfloat16 or FlashAttention-2 on a T4.** T4 is `sm_75`. The Hub `lm/` folder is BF16. This notebook uses the documented **INT8** language model (`lm-int8/`, for vLLM on 10–20 GB GPUs) plus `ACEMUSIC_DECODER_HALF` (float16 decoder).
-- **The Transformers LM backend on this GPU.** `--lm-backend transformers` is a portable baseline that the service guide says runs the **BF16** checkpoint. Do not use it on a T4.
+- **`--lm-backend vllm` on free Colab.** NVIDIA Linux defaults to vLLM, but vLLM's EngineCore plus the PyTorch audio worker exceed Colab's **~12.7 GB host RAM** (hang, then the runtime dies). The only documented T4 float16 run in the backend README was on a machine with **126 GiB** RAM, not 12.7 GB.
+- **bfloat16 or FlashAttention-2 on a T4.** T4 is `sm_75`. The Hub `lm/` folder is BF16. `--lm-backend transformers` is a portable baseline that the service guide says runs the **BF16** checkpoint — skip it on a T4.
 - **Cloning a real singer's voice or covering a commercial track without rights.** The community license's acceptable-use policy forbids imitating a real, identifiable singer without consent. `--cover` is documented but not used here.
 - **Tiny English TTS or voice isolation.** Use [tiny-voca](tiny-voca-4.5M-english-tts.md) / [ZONOS3-Mini](ZONOS3-Mini-voice-clone-tts.md) for speech, or [Inworld Voice Isolator](Inworld-Voice-Isolator-48k.md) to pull a voice out of mixed audio.
 
@@ -26,29 +26,36 @@ Pick a T4 GPU (*Runtime > Change runtime type > T4 GPU*). Linux x86-64 installer
 curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh
 ```
 
-That installs `acemusic` to `~/.local/bin` (PATH is left alone — add that directory), runs `acemusic setup`, and downloads the models this GPU needs. Disk: **about 13 GB**. Public weights; no Hugging Face token.
+That installs `acemusic` to `~/.local/bin` (PATH is left alone — add that directory) and runs `acemusic setup`. Disk: **about 13 GB** plus a one-time GGUF convert. Public weights; no Hugging Face token.
 
-NVIDIA Linux defaults to **vLLM** for the language model and **PyTorch** for the DiT and decoder. A T4 has about **15 GB** of VRAM and **no native bfloat16**. This notebook does **not** follow `torch_dtype="auto"` / BF16. It uses the documented low-VRAM / staged path:
+This notebook does **not** start vLLM. It uses the documented hybrid from the [C++ backend README](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/acemusic/backend/README.md#run-the-c-backend): PyTorch for the DiT/decoder, llama.cpp for the language model.
 
-| Switch | Source | Why on a T4 |
+| Switch | Source | Why on a free T4 |
 | --- | --- | --- |
-| `--precision int8` | CLI / service guide | `lm-int8/` is the vLLM checkpoint for 10–20 GB GPUs |
-| `--staged` | CLI / INSTALL.md | Unload the LM before audio; one worker at a time (INSTALL.md: 8 GB GPU) |
-| `ACEMUSIC_LOW_VRAM=1` | INSTALL.md (NVIDIA 10 GB) | Low-VRAM NVIDIA path with an INT8 LM |
-| `ACEMUSIC_DECODER_HALF=1` | service guide (12 GB row: float16 decoder) | T4 has no native bf16 |
-| `--backend pytorch --lm-backend vllm --audio-device cuda` | INSTALL.md / CLI | NVIDIA Linux default, CUDA audio |
+| `--backend pytorch --lm-backend cpp --audio-device cuda` | backend README | LM in `acemusic-lm` (GGUF); DiT/decoder stay on released PyTorch CUDA weights |
+| `--bits 4` | backend README | default C++ LM file `lm-Q4_K_M.gguf` |
+| `--staged` | CLI / INSTALL.md | Unload the LM before audio; one worker at a time |
+| `--draft-text 0 --draft-music 0` | CLI / backend README | Do not load a draft GGUF |
+| `ACEMUSIC_LOW_VRAM=1` | INSTALL.md (NVIDIA 10 GB) | One audio model on the GPU at a time |
+| `ACEMUSIC_DECODER_HALF=1` | service guide / backend README | Float16 decoder; T4 has no native bf16 |
+| `ACEMUSIC_PIN_ENCODERS=0` | backend README | Do not page-lock encoder copies |
+| `ACEMUSIC_PINNED_RAM_GIB=4` | backend README | Replaces the ~13 GB “enough RAM to pin everything” estimate (Colab is ~12.7 GB) |
+| `ACEMUSIC_COMPILE=0` | backend README | Skip TorchInductor warmup (extra RAM and minutes) |
 
-Expected VRAM is **~8 GB** (INSTALL.md staged 8 GB row: 4.2 GiB, one worker at a time; estimate, not a measured Colab number). `--duration` is seconds, capped at 600; demos use **25 s**.
+GGUF is **not** on the Hub. The notebook follows the documented convert: llama.cpp `convert_hf_to_gguf.py` (pinned commit in the backend README) on `lm/`, then `src/cpp/convert/convert_lm.py`, then packaged `llama-quantize … Q4_K_M`. Prebuilt workers: `acemusic-cpp-linux-x64-cpu` from the same GitHub release (CPU LM so it does not share the T4 with PyTorch).
 
-If vLLM / PyTorch will not start, INSTALL.md's fallback for other GPUs or CPU is **`--backend cpp`** after the matching [C++ programs](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/acemusic/backend/README.md#run-the-c-backend) and GGUF weights are installed. Do not invent other flags.
+Expected VRAM is **~8 GB** (INSTALL.md staged 8 GB row: 4.2 GiB, one worker at a time; estimate). `--duration` is seconds, capped at 600; demos use **25 s**.
+
+Full `--backend cpp` (C++ DiT + decoder) needs extra GGUF files and is several times slower than PyTorch on the same card — the README says to choose it only where torch cannot see the GPU.
 
 Do **not** install `flash-attn`. Do **not** replace Colab's torch; `acemusic setup` uses its own uv environment. The local page at `http://127.0.0.1:23765` exists once the service is up — this notebook stays on the CLI.
 
 ## What the notebook demos
 
-- Early GPU check (`torch.cuda.is_available()`, device name, free VRAM).
-- Official `install.sh`, `acemusic hardware`, `acemusic download --precision int8`.
-- `acemusic service start` with INT8 + staged + low-VRAM / float16-decoder env.
+- Early GPU check (`torch.cuda.is_available()`, device name, free VRAM, host RAM).
+- Official `install.sh`, `acemusic hardware`, `acemusic download --precision bf16`.
+- Prebuilt C++ workers, GGUF convert to `lm-Q4_K_M.gguf`.
+- `acemusic service start --backend pytorch --lm-backend cpp --bits 4 --staged` (live-streamed logs, timeout).
 - A short original-lyric song (`--duration 25`), played with `IPython.display.Audio`, with wall time.
 - An instrumental prompt (`--duration 25`), same playback and timing.
 - `acemusic service stop`, `gc`, and CUDA cache cleanup.
@@ -60,6 +67,7 @@ Do **not** install `flash-attn`. Do **not** replace Colab's torch; `acemusic set
 - Install guide: [docs/INSTALL.md](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md)
 - CLI reference: [skills/acemusic/references/cli.md](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/skills/acemusic/references/cli.md)
 - Service guide: [skills/acemusic/references/service.md](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/skills/acemusic/references/service.md)
+- C++ backend: [acemusic/backend/README.md](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/acemusic/backend/README.md#run-the-c-backend)
 - Weights license: [ACE Music v1 Flash Community License](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE)
 - Source post: [x.com/acemusicAI](https://x.com/acemusicAI/status/2131437607804391816)
 - Notebook: [`colab/ACE-Music-V1-Flash-text-to-song.ipynb`](../colab/ACE-Music-V1-Flash-text-to-song.ipynb)
