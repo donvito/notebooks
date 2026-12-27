@@ -19,7 +19,7 @@
 
 ## Running it on a free Colab T4
 
-Pick a T4 GPU. Default weights are **Q4_K_M** (2.74 GB) + **mmproj-f16** (0.67 GB). The server is official ggml-org `llama-server` (`-ngl 999`, `-c 32768`, `--mmproj`, `--jinja`, `-fa off` on sm_75). The card's one-liner is the same command without the T4 FlashAttention off switch. Thinking is on by default on the card; demos pass `enable_thinking: false` so replies stay short. The template does not handle `/no_think`. Lite has no `reasoning_effort` setting.
+Pick a T4 GPU. Default weights are **Q4_K_M** (2.74 GB) + **mmproj-f16** (0.67 GB). The server is official ggml-org `llama-server` (`-ngl 999`, `-c 32768`, `--mmproj`, `--jinja`, `-fa off` on sm_75). The card's one-liner is the same command without the T4 FlashAttention off switch. Thinking is on by default on the card; demos pass `--reasoning off` so replies stay short. Colab occupies port 8080, so the notebook binds 8081 or an ephemeral port instead of the card's `--port 8080`. The template does not handle `/no_think`. Lite has no `reasoning_effort` setting.
 
 Weights plus the 32K cache should land well under 15 GB (Q4_K_M + projector are ~3.4 GB). `nvidia-smi` is the VRAM counter because llama.cpp does not go through `torch.cuda.memory_allocated`. Public Hub repo — cancel any `HF_TOKEN` prompt.
 
