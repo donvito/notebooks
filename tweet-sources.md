@@ -15,6 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
+| [Gavel-1-agent-session-judge.ipynb](colab/Gavel-1-agent-session-judge.ipynb) | Gavel-1 Flash 5B (optional Nano 2B) | https://huggingface.co/grafanalabs/gavel-1-flash | https://x.com/ChinnarajaAi/status/2131939734381289499 | [#126](https://github.com/donvito/notebooks/pull/126) | 2026-12-14 |
 | [Atlantic-Lite-4B-GGUF-llamacpp.ipynb](colab/Atlantic-Lite-4B-GGUF-llamacpp.ipynb) | Atlantic Lite 4B 1.0 | https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0 | https://x.com/lmoroney/status/2131257531737800871 | [#125](https://github.com/donvito/notebooks/pull/125) | 2026-12-14 |
 | [kanana-2-o-1.3b-omni-vision-speech.ipynb](colab/kanana-2-o-1.3b-omni-vision-speech.ipynb) | Kanana-2-o 1.3B | https://huggingface.co/kakaocorp/kanana-2-o-1.3b | https://x.com/aisourcenow/status/2131171691569283478 | [#124](https://github.com/donvito/notebooks/pull/124) | 2026-12-13 |
 | [SAMTok-v2-2B-referring-segmentation.ipynb](colab/SAMTok-v2-2B-referring-segmentation.ipynb) | SAMTok-v2-2B | https://huggingface.co/MSALabPKU/SAMTok-v2-2B | https://x.com/_akhaliq/status/2131042479155593245 | [#121](https://github.com/donvito/notebooks/pull/121) | 2026-12-11 |
