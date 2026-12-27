@@ -19,7 +19,9 @@ The card ships two full checkpoints. `dmdr/` is the distilled two-step schedule.
 
 ## Running it on a free Colab T4
 
-Pick a T4 GPU. Official CLI loading is float32 weights plus `model.vae.to_half()` on CUDA. A ~15.3 GB float32 checkpoint does not fit in Colab's ~12.7 GB host RAM, so this notebook downloads only `dmdr/`, loads float16 with `low_cpu_mem_usage` and `device_map={"": "cuda"}`, keeps the UMT5 text encoder in float32, and generates under CUDA autocast float16. The T4 has no native bfloat16. First run downloads about 15.3 GB of `dmdr` shards plus the tokenizer and `assets/prompt.wav`. Pin `transformers>=4.52.3,<5` as in the package. Do not replace Colab's torch. Peak VRAM is printed in the notebook; it has not been measured on a real T4 in this repo. Float16 weights are about 8 GB before activations.
+Pick a T4 GPU. Official CLI loading is float32 weights plus `model.vae.to_half()` on CUDA. A ~15.3 GB float32 checkpoint does not fit in Colab's ~12.7 GB host RAM, so this notebook downloads only `dmdr/`, loads float16 with `low_cpu_mem_usage` and `device_map={"": "cuda"}`, keeps the UMT5 text encoder in float32, and generates under CUDA autocast float16. The T4 has no native bfloat16. First run downloads about 15.3 GB of `dmdr` shards plus the tokenizer and `assets/prompt.wav`. Pin `transformers>=4.52.3,<5` as in the package. Do not replace Colab's torch.
+
+Measured on a real Tesla T4 after load: **7.69 GB** allocated, **7.93 GB** peak, 5.8 GB free. English clone of the bundled prompt succeeded (`longcat-en-clone.wav`, 3.33 s @ 24 kHz). The Chinese clone then hit `NanError: NaN in attention output` in `longcat_audiodit.core.modules.CrossAttnProcessor` (pinned `e806e733`, line 622): `F.scaled_dot_product_attention` on float16 Q/K/V overflows on `sm_75`. The notebook patches that SDPA so Q/K/V run in float32 with autocast disabled, then casts the output back to float16. Extra VRAM is activations only, not the 15 GB weights.
 
 ## What the notebook demos
 
@@ -27,7 +29,7 @@ Pick a T4 GPU. Official CLI loading is float32 weights plus `model.vae.to_half()
 - GitHub install of `longcat-audiodit`, keeping Colab's torch.
 - Runtime check and T4 float16.
 - Download of `dmdr` only, plus the bundled prompt wav.
-- Load with the Python API, `vae.to_half()`, and fp32 text encoder.
+- Load with the Python API, `vae.to_half()`, fp32 text encoder, and a T4 SDPA patch (fp16 Q/K/V upcast to fp32).
 - English clone of `assets/prompt.wav` using the README transcript and the README English line.
 - Chinese clone of the same voice using the README Chinese line.
 - Optional upload of your own reference clip and transcript.
