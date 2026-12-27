@@ -42,7 +42,7 @@ This notebook does **not** start vLLM. It uses the documented hybrid from the [C
 | `ACEMUSIC_PINNED_RAM_GIB=4` | backend README | Replaces the ~13 GB “enough RAM to pin everything” estimate (Colab is ~12.7 GB) |
 | `ACEMUSIC_COMPILE=0` | backend README | Skip TorchInductor warmup (extra RAM and minutes) |
 
-GGUF is **not** on the Hub. The notebook follows the documented convert: llama.cpp `convert_hf_to_gguf.py` (pinned commit in the backend README) on `lm/`, then `src/cpp/convert/convert_lm.py`, then packaged `llama-quantize … Q4_K_M`. Prebuilt workers: `acemusic-cpp-linux-x64-cpu` from the same GitHub release (CPU LM so it does not share the T4 with PyTorch).
+GGUF is **not** on the Hub. The notebook follows the documented convert: llama.cpp `convert_hf_to_gguf.py` (pinned commit in the backend README) on `lm/`, then `src/cpp/convert/convert_lm.py`, then packaged `llama-quantize … Q4_K_M`. Those two scripts are downloaded into `/content/acemusic-convert/src/cpp/convert/` so `convert_dit.py`'s `Path(__file__).parents[3]` import-time path (repo root) exists. `convert_lm.py` only uses `convert_dit.open_safetensors` (no `acemusic` package, no full clone). Prebuilt workers: `acemusic-cpp-linux-x64-cpu` from the same GitHub release (CPU LM so it does not share the T4 with PyTorch).
 
 Expected VRAM is **~8 GB** (INSTALL.md staged 8 GB row: 4.2 GiB, one worker at a time; estimate). `--duration` is seconds, capped at 600; demos use **25 s**.
 
