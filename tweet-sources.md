@@ -15,7 +15,7 @@ New notebook PRs **must append a row here**. If a tweet or Hub link is unknown, 
 
 | Notebook | Model | Hugging Face | Tweet source | PR | Shipped (SGT) |
 | --- | --- | --- | --- | --- | --- |
-| [Dory2.0-4B-looped-reasoning.ipynb](colab/Dory2.0-4B-looped-reasoning.ipynb) | NVIDIA Nemotron Labs Dory2.0 4B | https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 | https://x.com/imSAcharya/status/2135509573327097870 | — (PR number after open) | 2026-12-29 |
+| [Dory2.0-4B-looped-reasoning.ipynb](colab/Dory2.0-4B-looped-reasoning.ipynb) | NVIDIA Nemotron Labs Dory2.0 4B | https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 | https://x.com/imSAcharya/status/2135509573327097870 | [#128](https://github.com/donvito/notebooks/pull/128) | 2026-12-29 |
 | [Gavel-1-agent-session-judge.ipynb](colab/Gavel-1-agent-session-judge.ipynb) | Gavel-1 Flash 5B (optional Nano 2B) | https://huggingface.co/grafanalabs/gavel-1-flash | https://x.com/ChinnarajaAi/status/2131939734381289499 | [#126](https://github.com/donvito/notebooks/pull/126) | 2026-12-14 |
 | [Atlantic-Lite-4B-GGUF-llamacpp.ipynb](colab/Atlantic-Lite-4B-GGUF-llamacpp.ipynb) | Atlantic Lite 4B 1.0 | https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0 | https://x.com/lmoroney/status/2131257531737800871 | [#125](https://github.com/donvito/notebooks/pull/125) | 2026-12-14 |
 | [kanana-2-o-1.3b-omni-vision-speech.ipynb](colab/kanana-2-o-1.3b-omni-vision-speech.ipynb) | Kanana-2-o 1.3B | https://huggingface.co/kakaocorp/kanana-2-o-1.3b | https://x.com/aisourcenow/status/2131171691569283478 | [#124](https://github.com/donvito/notebooks/pull/124) | 2026-12-13 |
